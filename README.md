@@ -41,11 +41,13 @@ Os pedidos e os pagamentos são feitos na aplicação. O site permite explorar o
 
 ### 1. Desenhar a cidade em camadas
 
-Cada cenário é uma imagem WebP independente. Os ícones vêm da aplicação e funcionam como botões HTML. Isto permite alterar a disposição da cidade sem incorporar texto ou controlos nas imagens.
+Seis fotografias de Bissau serviram de referência para os quatro cenários. Na iComida, a varanda branca e azul enquadra a esplanada. Na iEntrega, o transporte público amarelo e azul passa pelas casas do centro. A iLoja mostra o Mercado Central. No iEvento, vemos o público a partir do palco.
 
-| Restaurante | Rua | Loja | Palco |
+Cada ilustração é uma imagem WebP com fundo transparente. Os ícones vêm da aplicação e funcionam como botões HTML. No telemóvel, os botões mudam de posição para deixar visíveis a frente do transporte e o cantor.
+
+| Esplanada | Centro de Bissau | Mercado Central | Concerto |
 | :---: | :---: | :---: | :---: |
-| <img src="public/cidade/restaurante.webp" width="180" alt="Esplanada com toldo vermelho"> | <img src="public/cidade/rua.webp" width="180" alt="Rua de Bissau com táxi branco e azul"> | <img src="public/cidade/loja.webp" width="180" alt="Loja de tecidos com arcadas"> | <img src="public/cidade/palco.webp" width="180" alt="Concerto ao ar livre"> |
+| <img src="public/cidade/restaurante.webp" width="180" alt="Esplanada sob uma varanda branca e azul"> | <img src="public/cidade/rua.webp" width="180" alt="Transporte público amarelo e azul numa rua do centro"> | <img src="public/cidade/loja.webp" width="180" alt="Banca de tecidos no Mercado Central de Bissau"> | <img src="public/cidade/palco.webp" width="180" alt="Cantor de vermelho diante do público com os telemóveis iluminados"> |
 | iComida | iEntrega | iLoja | iEvento |
 
 Em [City.jsx](src/City.jsx), o D3 Shape desenha uma única curva SVG que passa pelos quatro serviços. Os traços verdes avançam da iComida para a iEntrega, a iLoja e o iEvento. O CSS desloca o padrão exactamente um traço e um intervalo por ciclo. Assim, o movimento repete-se sem saltos.

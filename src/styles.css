@@ -304,7 +304,6 @@ h1 span {
   }
 }
 .art {
-  mix-blend-mode: screen;
   z-index: -1;
 }
 .art-restaurante {
@@ -313,9 +312,9 @@ h1 span {
   width: 31.9%;
 }
 .art-rua {
-  left: 4%;
-  top: 48.1%;
-  width: 46.4%;
+  left: 19.5%;
+  top: 51%;
+  width: 39.5%;
 }
 .art-loja {
   left: 54.1%;
@@ -323,9 +322,9 @@ h1 span {
   width: 29.2%;
 }
 .art-palco {
-  right: 0.2%;
-  top: 41.2%;
-  width: 25.9%;
+  right: 0.8%;
+  top: 38.3%;
+  width: 26.3%;
 }
 .stop {
   position: absolute;
@@ -345,8 +344,8 @@ h1 span {
   --y: 27.7%;
 }
 .stop-rua {
-  --x: 23.1%;
-  --y: 73.7%;
+  --x: 21.7%;
+  --y: 77%;
 }
 .stop-loja {
   --x: 54.35%;
@@ -1019,19 +1018,19 @@ html:has(dialog[open]) {
     width: 47%;
   }
   .art-loja {
-    top: 1%;
-    left: 55%;
-    width: 45%;
+    top: 0;
+    left: 56%;
+    width: 44%;
   }
   .art-rua {
-    top: 54%;
-    left: 1%;
-    width: 54%;
+    top: 56%;
+    left: 10.5%;
+    width: 44%;
   }
   .art-palco {
-    top: 48%;
+    top: 47%;
     right: 0;
-    width: 40%;
+    width: 37%;
   }
   .stop {
     width: 19%;
@@ -1042,15 +1041,15 @@ html:has(dialog[open]) {
     --y: 28.5%;
   }
   .stop-loja {
-    --x: 64%;
+    --x: 60%;
     --y: 31.6%;
   }
   .stop-rua {
-    --x: 27%;
-    --y: 76.8%;
+    --x: 17.75%;
+    --y: 77.4%;
   }
   .stop-palco {
-    --x: 70.8%;
+    --x: 65.7%;
     --y: 77.4%;
   }
   .medallion {

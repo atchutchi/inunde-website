@@ -51,7 +51,7 @@ O teste da animação mediu o deslocamento do tracejado e a distância da curva 
 
 A referência de computador tem 1568 × 1003 px. A captura [inicio.jpg](docs/imagens/inicio.jpg) foi exportada pelo navegador a 1558 × 997 px e comparada à mesma largura. A revisão incluiu também janelas de 1366 × 768, 920 × 770, 812 × 375, 390 × 844 e 320 × 670 px.
 
-Corrigiram-se a largura do título, o traçado da linha junto às fachadas e o recorte dos bailarinos. As máscaras de animação usam as dimensões originais da ilustração. O táxi tem a metade superior branca e a inferior azul.
+Corrigiram-se a largura do título, o traçado da linha junto às fachadas e o recorte dos bailarinos. As máscaras de animação usam as dimensões originais dos ícones. Na revisão das ilustrações verificou-se o enquadramento da esplanada, do transporte amarelo e azul, do Mercado Central e do cantor de costas para o observador.
 
 <details>
 <summary>Preferências de cookies em ecrã pequeno</summary>
