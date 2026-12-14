@@ -1,0 +1,127 @@
+@import "@fontsource-variable/geist";
+:root {
+  color-scheme: dark;
+  font-family: "Geist Variable", Arial, sans-serif;
+  background: black;
+  color: #fff;
+  scroll-padding: 24px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header,
+footer {
+  max-width: 1280px;
+  width: 92%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 24px;
+  border-bottom: 1px solid #282828;
+}
+header a,
+footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: white;
+  text-decoration: none;
+  font-weight: 580;
+}
+header img:first-child {
+  width: 38px;
+  background: white;
+  padding: 2px;
+  border-radius: 10px;
+}
+header img + img {
+  width: 85px;
+}
+header a:last-child {
+  border-radius: 32px;
+  background: #44b57c;
+  padding: 10px 18px;
+  color: black;
+  font-weight: 690;
+}
+main {
+  width: min(89%, 765px);
+  margin: clamp(38px, 6vw, 84px) auto;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  margin: 0 0 22px;
+  text-wrap: balance;
+}
+.intro {
+  font-size: clamp(20px, 2.1vw, 24px);
+  line-height: 1.45;
+  color: #eee;
+  letter-spacing: -0.023em;
+}
+.date {
+  font-size: 15px;
+  color: #a7a7a7;
+}
+section {
+  margin-top: 36px;
+}
+h2 {
+  font-size: clamp(23px, 2.5vw, 30px);
+  margin: 0;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+p {
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.6;
+  margin: 13px 0;
+  color: #d7d7d7;
+}
+main a,
+footer a[aria-current] {
+  color: #67dda4;
+  text-underline-offset: 4px;
+}
+a:focus-visible {
+  outline: 3px solid #67dda4;
+  outline-offset: 4px;
+}
+a:hover {
+  text-decoration: underline;
+}
+footer {
+  border-top: 1px solid #282828;
+  border-bottom: 0;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0 24px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+@media (max-width: 440px) {
+  header a:last-child {
+    font-size: 14px;
+    padding: 9px 14px;
+  }
+  header img + img {
+    width: 67px;
+  }
+  header img:first-child {
+    width: 32px;
+  }
+  nav {
+    justify-content: flex-start;
+    font-size: 15px;
+  }
+}

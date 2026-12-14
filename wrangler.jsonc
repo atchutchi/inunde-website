@@ -1,0 +1,20 @@
+{
+  "name": "inunde-website",
+  "main": "./cloudflare/entry.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+  },
+  "ratelimits": [
+    {
+      "name": "VISITS",
+      "namespace_id": "80195",
+      "simple": { "limit": 30, "period": 10 },
+    },
+  ],
+  "vars": { "HOSTS": "inunde.app,www.inunde.app" },
+}
