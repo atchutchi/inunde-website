@@ -3,82 +3,75 @@ import { curveCatmullRom, line } from "d3-shape";
 import { services } from "./content";
 import { createScene } from "./serviceMotion";
 
-// O percurso liga os centros dos botões. O traçado muda com a disposição da cidade.
+// Cada ecrã usa uma única curva, do centro da iComida até ao iEvento.
+const curve = line().curve(curveCatmullRom);
 const routes = {
   wide: {
-    view: [1110, 548],
-    points: [
-      [94, 154],
+    viewBox: "0 0 1110 548",
+    path: curve([
+      [94, 152],
       [32, 201],
       [10, 246],
       [26, 287],
       [63, 308],
       [136, 318],
-      [185, 352],
-      [255, 405],
-      [345, 382],
-      [422, 333],
+      [178, 348],
+      [256, 404],
+      [236, 337],
+      [248, 296],
+      [292, 263],
+      [355, 247],
+      [427, 250],
       [478, 239],
       [531, 189],
-      [604, 181],
-      [693, 242],
+      [603, 178],
+      [684, 249],
       [723, 294],
-      [766, 424],
-    ],
+      [765, 422],
+    ]),
   },
   narrow: {
-    view: [380, 360],
-    points: [
-      [55, 104],
-      [15, 137],
-      [23, 184],
-      [68, 194],
-      [114, 248],
-      [145, 232],
-      [179, 166],
-      [207, 121],
-      [244, 111],
-      [322, 143],
-      [349, 184],
-      [326, 238],
-      [284, 278],
-    ],
+    viewBox: "0 0 380 360",
+    path: curve([
+      [57, 103],
+      [13, 138],
+      [15, 183],
+      [42, 205],
+      [53, 246],
+      [103, 276],
+      [81, 224],
+      [94, 180],
+      [132, 156],
+      [174, 146],
+      [192, 120],
+      [243, 114],
+      [213, 163],
+      [221, 199],
+      [215, 245],
+      [269, 279],
+    ]),
   },
 };
+
 function Connections() {
   const ref = useRef(null);
   useEffect(() => {
-    const canvas = ref.current;
-    const update = () => {
-      const compact = window.matchMedia("(max-width: 620px)").matches;
-      const {
-        view: [w, h],
-        points,
-      } = compact ? routes.narrow : routes.wide;
-      const dpr = Math.min(2, window.devicePixelRatio);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
-      const context = canvas.getContext("2d");
-      context.scale(canvas.width / w, canvas.height / h);
-      context.lineWidth = compact ? 2.2 : 5;
-      context.lineCap = "round";
-      context.setLineDash(compact ? [5, 6] : [11, 9]);
-      context.strokeStyle = "#36BD80";
-      context.beginPath();
-      const curve = line().curve(curveCatmullRom).context(context);
-      if (compact) curve(points);
-      else {
-        // O caminho passa por trás da rua, não por cima das fachadas.
-        curve(points.slice(0, 8));
-        curve([[443, 292], ...points.slice(10)]);
-      }
-      context.stroke();
-    };
-    const observer = new ResizeObserver(update);
-    observer.observe(canvas);
+    const layer = ref.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      layer.toggleAttribute("data-visible", entry.isIntersecting);
+    });
+    observer.observe(layer);
     return () => observer.disconnect();
   }, []);
-  return <canvas ref={ref} className="connectors" aria-hidden="true" />;
+  return (
+    <div ref={ref} className="connectors" aria-hidden="true">
+      {Object.entries(routes).map(([size, { viewBox, path }]) => (
+        <svg key={size} className={"route-" + size} viewBox={viewBox}>
+          <path d={path} />
+        </svg>
+      ))}
+    </div>
+  );
 }
 
 // Pequena explosão de confetes sincronizada com os passos do par.

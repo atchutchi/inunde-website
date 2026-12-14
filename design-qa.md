@@ -34,6 +34,9 @@ Os cartões da iComida e da iLoja também têm proporções próprias. Em ecrãs
 
 | Acção | Resultado observado |
 | --- | --- |
+| Observar o percurso e redimensionar a janela | Os traços avançam da iComida até ao iEvento. A curva passa pelos quatro ícones sem atravessar os nomes. |
+| Deslocar a página até o percurso sair do ecrã | A animação entra em pausa e retoma quando o percurso volta a estar visível. |
+| Activar o movimento reduzido | A linha continua visível e fica imóvel nos dois formatos. |
 | Passar o rato por cada ícone e sair | Só o serviço seleccionado se move e volta à imagem inicial quando o rato sai. |
 | Abrir um serviço e premir Esc | O diálogo fecha e o foco regressa ao botão que o abriu. |
 | Descer e subir no computador | A moldura permanece visível e pára antes do rodapé. O vídeo pode ser pausado e retomado. |
@@ -43,6 +46,8 @@ Os cartões da iComida e da iLoja também têm proporções próprias. Em ecrãs
 | Alterar os cookies no rodapé | A opção é guardada entre visitas. Pode voltar-se a escolher apenas os cookies essenciais. |
 
 ## Cobertura visual
+
+O teste da animação mediu o deslocamento do tracejado e a distância da curva ao centro de cada botão em 11 larguras entre 320 e 1920 px. Incluiu os dois lados das mudanças de disposição, a 620 e 621 px e a 900 e 901 px.
 
 A referência de computador tem 1568 × 1003 px. A captura [inicio.jpg](docs/imagens/inicio.jpg) foi exportada pelo navegador a 1558 × 997 px e comparada à mesma largura. A revisão incluiu também janelas de 1366 × 768, 920 × 770, 812 × 375, 390 × 844 e 320 × 670 px.
 

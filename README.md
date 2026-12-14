@@ -48,7 +48,9 @@ Cada cenário é uma imagem WebP independente. Os ícones vêm da aplicação e 
 | <img src="public/cidade/restaurante.webp" width="180" alt="Esplanada com toldo vermelho"> | <img src="public/cidade/rua.webp" width="180" alt="Rua de Bissau com táxi branco e azul"> | <img src="public/cidade/loja.webp" width="180" alt="Loja de tecidos com arcadas"> | <img src="public/cidade/palco.webp" width="180" alt="Concerto ao ar livre"> |
 | iComida | iEntrega | iLoja | iEvento |
 
-Em [City.jsx](src/City.jsx), a linha verde liga os serviços através de uma curva calculada com D3 Shape. Um `ResizeObserver` ajusta o desenho às dimensões do ecrã. A versão estreita tem um traçado próprio para que a linha não atravesse os nomes dos serviços.
+Em [City.jsx](src/City.jsx), o D3 Shape desenha uma única curva SVG que passa pelos quatro serviços. Os traços verdes avançam da iComida para a iEntrega, a iLoja e o iEvento. O CSS desloca o padrão exactamente um traço e um intervalo por ciclo. Assim, o movimento repete-se sem saltos.
+
+Até 620 px de largura, o percurso muda de forma para contornar as ilustrações. A animação pára quando sai do ecrã e fica desactivada para quem prefere movimento reduzido.
 
 O fundo preto e o texto branco dão contraste às ilustrações. O verde INUNDE `#44B57C` identifica as acções principais. A tipografia é Geist e os ícones de interface são da família Phosphor.
 
