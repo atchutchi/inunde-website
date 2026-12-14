@@ -11,6 +11,5 @@ dist/
 .dev.vars
 .dev.vars.*
 
-
-.vercel/
+.vercel
 AGENTS.md

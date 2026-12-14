@@ -4,6 +4,10 @@
 
 ## Demonstração na Vercel
 
+[Abrir a demonstração da INUNDE](https://inunde-website.vercel.app/)
+
+A publicação foi feita através da linha de comandos da Vercel. O projecto ainda não está ligado ao GitHub. Enviar alterações para a branch `main` actualiza o repositório, mas é preciso voltar a publicar para as ver na demonstração.
+
 O ficheiro [vercel.json](../vercel.json) selecciona Vite, instala as dependências com `npm ci` e executa a compilação e os testes antes de servir `dist/client`. Um teste falhado interrompe a publicação. O cabeçalho `X-Robots-Tag` pede aos motores de pesquisa que não indexem esta demonstração. O endereço de demonstração não é o domínio oficial.
 
 As páginas de privacidade, acessibilidade e termos têm ficheiros HTML independentes. Não é necessário reencaminhar todas as páginas para o documento inicial.
